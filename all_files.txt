@@ -1,0 +1,414 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns="http://maven.apache.org/POM/4.0.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+	xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 https://maven.apache.org/xsd/maven-4.0.0.xsd">
+	<modelVersion>4.0.0</modelVersion>
+	<parent>
+		<groupId>org.springframework.boot</groupId>
+		<artifactId>spring-boot-starter-parent</artifactId>
+		<version>3.5.4</version>
+		<relativePath/> <!-- lookup parent from repository -->
+	</parent>
+	<groupId>com.example</groupId>
+	<artifactId>demo</artifactId>
+	<version>0.0.1-SNAPSHOT</version>
+	<name>demo</name>
+	<description>Demo project for Spring Boot</description>
+	<url/>
+	<licenses>
+		<license/>
+	</licenses>
+	<developers>
+		<developer/>
+	</developers>
+	<scm>
+		<connection/>
+		<developerConnection/>
+		<tag/>
+		<url/>
+	</scm>
+	<properties>
+		<java.version>21</java.version>
+	</properties>
+	<dependencies>
+		<dependency>
+			<groupId>org.springframework.boot</groupId>
+			<artifactId>spring-boot-starter-data-jpa</artifactId>
+		</dependency>
+		<dependency>
+			<groupId>org.springframework.boot</groupId>
+			<artifactId>spring-boot-starter-security</artifactId>
+		</dependency>
+		<dependency>
+			<groupId>org.springframework.boot</groupId>
+			<artifactId>spring-boot-starter-web</artifactId>
+		</dependency>
+
+		<dependency>
+			<groupId>com.mysql</groupId>
+			<artifactId>mysql-connector-j</artifactId>
+			<scope>runtime</scope>
+		</dependency>
+		<dependency>
+			<groupId>org.projectlombok</groupId>
+			<artifactId>lombok</artifactId>
+			<optional>true</optional>
+		</dependency>
+		<dependency>
+			<groupId>jakarta.validation</groupId>
+			<artifactId>jakarta.validation-api</artifactId>
+		</dependency>
+		<dependency>
+			<groupId>org.hibernate.validator</groupId>
+			<artifactId>hibernate-validator</artifactId>
+		</dependency>
+		<dependency>
+			<groupId>io.jsonwebtoken</groupId>
+			<artifactId>jjwt-api</artifactId>
+			<version>0.11.5</version>
+		</dependency>
+				<dependency>
+			<groupId>io.jsonwebtoken</groupId>
+			<artifactId>jjwt-impl</artifactId>
+			<version>0.11.5</version>
+		</dependency>
+		<dependency>
+			<groupId>io.jsonwebtoken</groupId>
+			<artifactId>jjwt-jackson</artifactId>
+			<version>0.11.5</version>
+		</dependency>
+		<dependency>
+			<groupId>org.springframework.boot</groupId>
+			<artifactId>spring-boot-starter-test</artifactId>
+			<scope>test</scope>
+		</dependency>
+		<dependency>
+			<groupId>org.springframework.security</groupId>
+			<artifactId>spring-security-test</artifactId>
+			<scope>test</scope>
+		</dependency>
+	</dependencies>
+
+	<build>
+		<plugins>
+			<plugin>
+				<groupId>org.apache.maven.plugins</groupId>
+				<artifactId>maven-compiler-plugin</artifactId>
+				<configuration>
+					<annotationProcessorPaths>
+						<path>
+							<groupId>org.projectlombok</groupId>
+							<artifactId>lombok</artifactId>
+						</path>
+					</annotationProcessorPaths>
+				</configuration>
+			</plugin>
+			<plugin>
+				<groupId>org.springframework.boot</groupId>
+				<artifactId>spring-boot-maven-plugin</artifactId>
+				<configuration>
+					<excludes>
+						<exclude>
+							<groupId>org.projectlombok</groupId>
+							<artifactId>lombok</artifactId>
+						</exclude>
+					</excludes>
+				</configuration>
+			</plugin>
+		</plugins>
+	</build>
+
+</project>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Home</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="container">
+    <h2>Welcome!</h2>
+    <p class="text-center">You are now logged in. This is your home page.</p>
+    
+    <div id="protected-content">
+      <h3>👤 Your Account Info</h3>
+      <p><strong>Email:</strong> <span id="user-email"></span></p>
+
+      <h3>📌 Your Dashboard</h3>
+      <ul>
+        <li>✔️ Access to private articles</li>
+        <li>✔️ Download exclusive resources</li>
+        <li>✔️ View your account settings</li>
+      </ul>
+
+      <h3>📷 Latest Update</h3>
+      <img src="https://images.unsplash.com/photo-1507525428034-b723cf961d3e"
+           alt="Ocean view">
+
+      <h3>ℹ️ Information</h3>
+      <p>Thank you for logging in! Your token is valid, so you can now view this secure content.</p>
+    </div>
+
+    <button id="logout-btn">Logout</button>
+  </div>
+
+  <script type="module" src="home.js"></script>
+</body>
+</html>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <h2>Login</h2>
+        <form>
+            <div class="input-group"> 
+                <input id="loginUsername" type="text" placeholder="Username" required>
+            </div>
+            <div class="input-group">
+                <input id="loginPassword" type="password" placeholder="Password" required>
+            </div>
+            <button id="loginBtn" type="submit">Login</button>
+        </form>
+        <div class="text-center">
+            <p>Don't have an account? <a href="signup.html">Sign up</a></p>
+        </div>
+    </div>
+    <script type="module" src="script.js"></script>
+</body>
+</html>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sign Up</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <h2 id="headerSign">Sign Up</h2>
+        <form>
+            <div class="input-group">
+                <input id="signupNickname" type="text" placeholder="Username" required>
+            </div>
+            <div class="input-group">
+                <input id="signupUsername" type="email" placeholder="Email" required>
+            </div>
+            <div class="input-group">
+                <input id="signupPassword" type="password" placeholder="Password" required>
+            </div>
+            <button id="signupBtn" type="submit">Sign Up</button>
+        </form>
+        <div class="text-center">
+            <p>Already have an account? <a href="login.html">Login</a></p>
+        </div>
+    </div>
+    <script type="module" src="service.js"></script>
+</body>
+</html>
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;500;700&display=swap');
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: 'Poppins', sans-serif;
+}
+
+body {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+  padding: 20px;
+  background: linear-gradient(135deg, rgba(58,123,213,0.9), rgba(0,210,255,0.9)),
+              url('https://images.unsplash.com/photo-1511208569482-9c3fbddc4d9c') center/cover no-repeat;
+}
+
+.container {
+  background: rgba(255, 255, 255, 0.95);
+  padding: 30px;
+  border-radius: 15px;
+  max-width: 400px;
+  width: 100%;
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+}
+
+h2 {
+  text-align: center;
+  margin-bottom: 20px;
+  font-weight: 600;
+}
+
+.input-group {
+  margin-bottom: 15px;
+}
+
+input {
+  width: 100%;
+  padding: 12px;
+  border: none;
+  border-radius: 8px;
+  background: rgba(255, 255, 255, 0.8);
+  box-shadow: inset 0 1px 4px rgba(0,0,0,0.1);
+}
+
+button {
+  width: 100%;
+  padding: 12px;
+  border: none;
+  border-radius: 8px;
+  background: #3a7bd5;
+  color: white;
+  font-size: 16px;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+button:hover {
+  background: #2a6bb5;
+}
+
+.text-center {
+  text-align: center;
+  margin-top: 15px;
+}
+
+a {
+  color: #3a7bd5;
+  text-decoration: none;
+}
+
+a:hover {
+  text-decoration: underline;
+}
+
+@media (max-width: 500px) {
+  .container {
+    padding: 20px;
+  }
+}
+import { getToken } from "../FrontEnd/script.js"
+
+const email = document.getElementById("user-email");
+
+window.addEventListener("DOMContentLoaded", () => {
+    const userEmail = JSON.parse(localStorage.getItem("email"));
+
+    email.textContent = userEmail.username;
+})
+
+export async function setup(){
+    const token = await getToken();
+
+    console.log(token);
+    console.log(token.token);
+
+    const response = await fetch(`http://localhost:8080/api/webcom/welcome`, {
+        method: "POST",
+        headers: {
+            "Content-Type": "application/json",
+            "Authorization": `Bearer ${token.token}`
+        },
+        body: 
+            JSON.stringify({
+                token: token.token
+            })
+    });
+
+    const data = await response.json();
+
+    const user = JSON.stringify(data.username);
+
+    console.log(user);
+
+    return user;
+}import { setup } from "../FrontEnd/home.js";
+const loginBtn = document.getElementById("loginBtn");
+const loginUsername = document.getElementById("loginUsername");
+const loginPassword = document.getElementById("loginPassword");
+
+if(loginBtn) {
+    loginBtn.addEventListener("click", function(e) {
+        e.preventDefault();
+        login(loginUsername.value, loginPassword.value);
+        console.log("Hello");
+    })
+};
+
+async function login(usernames, passwords) {
+    const users = {
+        username: usernames,
+        password: passwords
+    }
+    
+    const response = await fetch("http://localhost:8080/api/webcom/auth/login", {
+        method: "POST",
+        headers: {
+            "Content-Type": "application/json"
+        },
+        body: JSON.stringify(users)
+    });
+
+    const data = await response.json();
+
+    console.log(data);
+
+    localStorage.setItem("token", JSON.stringify(data));
+
+    if(localStorage.getItem("token")){
+        const email = await setup();
+
+        localStorage.setItem("email", email);
+        
+        window.location.href = "home.html";
+    } else {
+        window.location.href = "login.html";
+    }    
+}
+
+export async function getToken(){
+   const token = localStorage.getItem("token");
+   console.log(JSON.parse(token));
+   return JSON.parse(token);
+}
+
+const signupBtn = document.getElementById("signupBtn");
+const headerSign = document.getElementById("headersign");
+const signupUsername = document.getElementById("signupUsername");
+const signupPassword = document.getElementById("signupPassword");
+const signupNickname = document.getElementById("signupNickname");
+
+if(signupBtn){
+    signupBtn.addEventListener("click", function(e) {
+        e.preventDefault();
+        signUp(signupUsername.value, signupPassword.value);
+    })
+};
+
+async function signUp(usernames, passwords) {
+    const users = {
+        username: usernames,
+        password: passwords
+    }
+
+    const response = await fetch("http://localhost:8080/api/webcom/auth/signup", {
+        method: "POST",
+        headers: {
+            "Content-Type": "application/json"
+        },
+        body: JSON.stringify(users)
+    });
+
+    window.location.href = "login.html";
+}
+
+
+
